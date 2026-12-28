@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.16...3.28)
 project(MultiFX LANGUAGES CXX)
 
-add_library(Core STATIC Source/DSP/Gain.cpp)
+add_library(Core STATIC
+	Source/DSP/Gain.cpp
+	Source/Domain/EffectChain.cpp
+	Source/Domain/Gain.cpp
+)
+target_compile_features(Core PUBLIC cxx_std_20)
 target_include_directories(Core PUBLIC Source)
 
 if(MSVC)
@@ -23,6 +28,7 @@ if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
 	add_executable(CoreTests
 		Tests/CoreTests.cpp
 		Tests/DSP/GainTests.cpp
+		Tests/Domain/EffectChainTests.cpp
 	)
 	target_link_libraries(CoreTests PRIVATE Core Catch2::Catch2WithMain)
 	if(MSVC)
