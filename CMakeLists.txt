@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16...3.28)
 project(MultiFX LANGUAGES CXX)
 
 add_library(Core STATIC
+	Source/Application/Input/InputInterpreter.cpp
 	Source/DSP/Gain.cpp
 	Source/Domain/EffectChain.cpp
 	Source/Domain/Gain.cpp
@@ -27,6 +28,7 @@ if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
 
 	add_executable(CoreTests
 		Tests/CoreTests.cpp
+		Tests/Application/Input/InputInterpreterTests.cpp
 		Tests/DSP/GainTests.cpp
 		Tests/Domain/EffectChainTests.cpp
 	)
